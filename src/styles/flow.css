@@ -20,6 +20,8 @@ html::-webkit-scrollbar{display:none}
 .f-scroll.on .f-scroll-thumb{pointer-events:auto;cursor:default}
 .f-scroll-thumb:hover,.f-scroll-thumb:active{width:8px;right:2px;background:rgba(0,0,0,.45)}
 @media(prefers-reduced-motion:reduce){.f-scroll,.f-scroll-thumb{transition:none}}
+/* Anything disabled shows the no-action cursor */
+button:disabled,input:disabled,select:disabled,textarea:disabled,[aria-disabled="true"]{cursor:not-allowed}
 body{background:var(--f-bg);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 .f-screen{display:flex;flex-direction:column;min-height:100vh;background:var(--f-bg)}
 /* Figma: every band (nav, banner, main, footer) centres a container of max 1120px; pages keep 32px side padding */
@@ -159,7 +161,7 @@ body{background:var(--f-bg);-webkit-font-smoothing:antialiased;-moz-osx-font-smo
 .f-sum-sec{display:flex;flex-direction:column;gap:10px}
 .f-sum-title{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600;color:var(--f-text)}
 .f-sum-title .f-link{font-size:14px;font-weight:500}
-.f-sum-title .f-link:disabled{color:var(--f-faint);cursor:default}
+.f-sum-title .f-link:disabled{color:var(--f-faint)}
 .f-sum-line{display:flex;justify-content:space-between;gap:12px;font-size:14px;line-height:1.5;color:var(--f-text)}
 .f-sum-line .k{color:var(--f-muted)}
 .f-sum-amt{font-weight:500}

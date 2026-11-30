@@ -286,7 +286,7 @@ select.form-input{appearance:none;background-image:url("data:image/svg+xml,%3Csv
 .as-btn{width:16px;height:16px;border:none;background:none;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#6E6E6E;transition:color .15s}
 .as-btn svg{width:16px;height:16px;display:block}
 .as-btn:hover{color:#005EB8}
-.as-btn:disabled,.as-btn[disabled]{color:#E0E0E0;cursor:not-allowed;pointer-events:none}
+.as-btn:disabled,.as-btn[disabled]{color:#E0E0E0;cursor:not-allowed}
 .as-val{font-size:16px;color:#212121;text-align:center;width:20px;line-height:1.5}
 .price-stepper{display:flex;align-items:center;gap:8px;border:1px solid var(--gray-300);border-radius:var(--radius-sm);padding:4px 8px;background:var(--white)}
 .stepper-btn{width:24px;height:24px;border:none;background:none;cursor:pointer;color:var(--gray-600);font-size:16px;display:flex;align-items:center;justify-content:center;border-radius:4px}
