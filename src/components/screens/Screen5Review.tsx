@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { usePurchaseStore } from '../../store/usePurchaseStore';
 import { formatDateDisplay, getDestinationLabel, isPrexPolicy, travellersLabel, tripDatesLabel, tripTypeLabel } from '../../store/selectors';
 import { POLICY_WORDING_URL, PRIVACY_NOTICE_URL } from '../../data/constants';
@@ -22,10 +23,22 @@ const KV = ({ items }: { items: [string, string][] }) => (
   <dl className="f-kv">{items.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v || '–'}</dd></div>)}</dl>
 );
 
-/** Review & Pay (Figma 7318:60496 / 61785). Confirm & Pay unlocks once the declaration is ticked */
+/** Review & Pay (Figma 7318:60496 / 61785). Confirm & Pay needs the declaration ticked (inline error otherwise) */
 export default function Screen5Review() {
   const s = usePurchaseStore();
   const a = s.applicant;
+  // Confirm & Pay is always clickable: without the declaration it shows an inline error and moves to the checkbox.
+  const [declError, setDeclError] = useState(false);
+  const confirm = () => {
+    if (!s.declarationChecked) {
+      setDeclError(true);
+      const box = document.getElementById('declaration');
+      box?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      box?.focus({ preventScroll: true });
+      return;
+    }
+    s.completePayment();
+  };
   return (
     <div className="f-screen">
       <SiteHeader step={4} />
@@ -64,14 +77,18 @@ export default function Screen5Review() {
                 <li>I consent to United Overseas Insurance (“UOI”) in collecting, using, disclosing, and processing my personal data in accordance with UOI's <a href={PRIVACY_NOTICE_URL} target="_blank" rel="noopener noreferrer">privacy notice</a></li>
               </ul>
             </div>
-            <label className="f-check lg">
-              <input type="checkbox" checked={s.declarationChecked} onChange={(e) => s.setDeclaration(e.target.checked)} />
-              I have read and agree to the above declarations and the policy terms &amp; conditions
-            </label>
+            <div className="f-field">
+              <label className="f-check lg">
+                <input type="checkbox" id="declaration" checked={s.declarationChecked} aria-invalid={declError ? true : undefined} aria-describedby={declError ? 'declaration-error' : undefined}
+                  onChange={(e) => { s.setDeclaration(e.target.checked); if (e.target.checked) setDeclError(false); }} />
+                I have read and agree to the above declarations and the policy terms &amp; conditions
+              </label>
+              {declError && <span className="f-field-error" id="declaration-error" role="alert">Please agree to the declarations and terms &amp; conditions to continue</span>}
+            </div>
           </Card>
           <div className="f-actions">
             <button type="button" className="f-btn f-btn-back" onClick={() => s.goToScreen(4)}>Back</button>
-            <button type="button" className="f-btn f-btn-primary f-push" disabled={!s.declarationChecked} onClick={s.completePayment}>Confirm &amp; Pay</button>
+            <button type="button" className="f-btn f-btn-primary f-push" onClick={confirm}>Confirm &amp; Pay</button>
           </div>
         </div>
         <div className="f-side"><SummaryCard /></div>

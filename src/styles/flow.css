@@ -94,6 +94,11 @@ body{background:var(--f-bg);-webkit-font-smoothing:antialiased;-moz-osx-font-smo
 .f-box input:disabled{color:var(--f-faint);cursor:not-allowed}
 .f-icon-btn{display:flex;background:none;border:none;padding:0;cursor:pointer}
 .f-error{font-size:12px;color:var(--f-red)}
+/* Inline field errors (no disabled buttons: actions stay clickable and explain what's missing) */
+.f-field-error{display:flex;align-items:flex-start;gap:6px;font-size:14px;line-height:1.4;color:var(--f-red)}
+.f-field-error::before{content:"";flex-shrink:0;width:16px;height:16px;margin-top:1px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23D92D20'/%3E%3Cpath d='M8 4.5v4.2' stroke='%23fff' stroke-width='1.6' stroke-linecap='round'/%3E%3Ccircle cx='8' cy='11.2' r='.9' fill='%23fff'/%3E%3C/svg%3E") center/16px no-repeat}
+.f-input[aria-invalid="true"]{border-color:var(--f-red)}
+.f-check.lg input[aria-invalid="true"]{border-color:var(--f-red)}
 .f-wide-stepper .add-small{width:100%;height:48px;justify-content:space-between;box-sizing:border-box;padding:8px 16px}
 .f-anchor{scroll-margin-top:16px}
 .f-reveal{animation:fReveal .3s ease both}

@@ -1,4 +1,4 @@
-import type { AddonKey, InsuredPerson, PlanKey, PurchaseState } from '../types';
+import type { AddonKey, Applicant, InsuredPerson, PlanKey, PurchaseState } from '../types';
 import { ADDONS } from '../data/addons';
 import { PLAN_META, PLAN_PRICES } from '../data/plans';
 import { ASEAN_COUNTRIES, DEST_TYPE_LABELS } from '../data/countries';
@@ -88,6 +88,16 @@ export function buildInsuredPersons(s: PurchaseState): InsuredPerson[] {
     ...Array.from({ length: s.adults }, (_, i) => make('adult', i)),
     ...Array.from({ length: s.children }, (_, i) => make('child', i)),
   ];
+}
+
+// ── Validation ──
+/** Inline errors for the applicant form, keyed by field. Empty when the form can be submitted. */
+export function applicantErrors(a: Pick<Applicant, 'name' | 'email'>): Partial<Record<'name' | 'email', string>> {
+  const e: Partial<Record<'name' | 'email', string>> = {};
+  if (!a.name.trim()) e.name = 'Enter the applicant’s full name';
+  if (!a.email.trim()) e.email = 'Enter the applicant’s email address';
+  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a.email.trim())) e.email = 'Enter a valid email address, like name@example.com';
+  return e;
 }
 
 // ── Display helpers ──

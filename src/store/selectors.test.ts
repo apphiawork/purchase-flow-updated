@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { PurchaseState } from '../types';
 import {
-  addonLines, buildInsuredPersons, destinationShort, isAseanTrip, planBase, planUnitPrices, maskDateInput, parseDisplayDate, totals,
+  addonLines, applicantErrors, buildInsuredPersons, destinationShort, isAseanTrip, planBase, planUnitPrices, maskDateInput, parseDisplayDate, totals,
   tripDurationDays, visiblePlans,
 } from './selectors';
 
@@ -64,6 +64,12 @@ describe('travellers and dates', () => {
   it('shortens long destination lists for the trip bar', () => {
     expect(destinationShort(makeState())).toBe('Malaysia, Thailand');
     expect(destinationShort(makeState({ selectedCountries: ['Malaysia', 'Thailand', 'Japan', 'Spain'] }))).toBe('Malaysia, Thailand +2 more');
+  });
+
+  it('validates the applicant form for inline errors', () => {
+    expect(applicantErrors({ name: '', email: '' })).toEqual({ name: 'Enter the applicant’s full name', email: 'Enter the applicant’s email address' });
+    expect(applicantErrors({ name: 'Chris', email: 'chris@' })).toEqual({ email: 'Enter a valid email address, like name@example.com' });
+    expect(applicantErrors({ name: 'Chris', email: 'chris@gmail.com' })).toEqual({});
   });
 
   it('counts both travel days', () => {

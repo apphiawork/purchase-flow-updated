@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import type { Applicant, CoverType, PlanKey, PurchaseState, ToggleAddonKey } from '../types';
 import { ANNUAL_TRIP_DAYS, MAX_TRAVELLERS } from '../data/constants';
-import { buildInsuredPersons, generatePolicyNumber, tripDetailsComplete, visiblePlans } from './selectors';
+import { applicantErrors, buildInsuredPersons, generatePolicyNumber, tripDetailsComplete, visiblePlans } from './selectors';
 
 const emptyApplicant = (): Applicant => ({ name: '', dob: '', nric: '', phone: '', email: '', postal: '', address: '', unit: '' });
 
@@ -151,15 +151,15 @@ export const usePurchaseStore = create<PurchaseState & Actions>((set, get) => ({
   retrieveSingpass: () => set({ applicant: { ...SINGPASS_PROFILE }, singpassFilled: true }),
   clearSingpass: () => set({ applicant: emptyApplicant(), singpassFilled: false }),
   goToReview: () => {
-    const { applicant } = get();
-    if (!applicant.name) { get().showDialog('Name required', 'Please enter the applicant’s full name'); return; }
-    if (!applicant.email) { get().showDialog('Email required', 'Please enter the applicant’s email address'); return; }
+    // Traveller Details shows the errors inline; this is only a guard.
+    if (Object.keys(applicantErrors(get().applicant)).length) return;
     set({ currentScreen: 5 });
     window.scrollTo(0, 0);
   },
 
   setDeclaration: (declarationChecked) => set({ declarationChecked }),
-  completePayment: () => { set({ policyNumber: generatePolicyNumber(), currentScreen: 6 }); window.scrollTo(0, 0); },
+  // Review & Pay shows an inline error if the declaration isn't ticked; this is only a guard.
+  completePayment: () => { if (!get().declarationChecked) return; set({ policyNumber: generatePolicyNumber(), currentScreen: 6 }); window.scrollTo(0, 0); },
 
   // "Buy another policy": a fresh quote.
   resetFlow: () => { set({ ...initialState, addons: noAddons(), applicant: emptyApplicant() }); window.scrollTo(0, 0); },
